@@ -84,6 +84,14 @@
     };
   };
 
+  services.tailscale.enable = true;
+
+  services.rustdesk-server = {
+    enable = true;
+    openFirewall = true;
+    signal.relayHosts = [ "192.168.1.33" ];
+  };
+
   systemd.user.services.niri.enableDefaultPath = false;
 
   nix.settings.experimental-features = [
