@@ -20,6 +20,7 @@
   nixos.noctalia.enable = true;
 
   programs.firefox.enable = true;
+  programs.firefox.configPath = "${config.xdg.configHome}/mozilla/firefox";
   programs.home-manager.enable = true;
 
   # Font configuration for the user space
