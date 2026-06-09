@@ -20,8 +20,21 @@
   nixos.niri.enable = true;
   nixos.noctalia.enable = true;
 
-  programs.firefox.enable = true;
+  programs.firefox = {
+    enable = true;
+
+    profiles = {
+      jmart = {
+        # bookmarks, extensions, search engines...
+      };
+    };
+  };
+
+  stylix.targets.firefox.profileNames = [
+    "jmart"
+  ];
   programs.firefox.configPath = "${config.xdg.configHome}/mozilla/firefox";
+
   programs.home-manager.enable = true;
 
   # Font configuration for the user space
@@ -35,7 +48,6 @@
   home.packages = with pkgs; [
     swaybg
     ghostty
-    alacritty
     swaylock
     mako
     swayidle
@@ -53,7 +65,7 @@
     unifont
 
     # Your customized Nixvim package from inputs
-    inputs.nixvim.packages.${pkgs.system}.default
+    inputs.nixvim.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   programs.fzf = {
@@ -77,4 +89,16 @@
     '';
 
   };
+
+  programs.ghostty = {
+    enable = true;
+    settings = {
+      font-family = "JetBrainsMono Nerd Font";
+      font-size = 14;
+      window-padding-x = 10;
+      window-padding-y = 10;
+    };
+  };
+  stylix.opacity.terminal = 0.7;
+
 }

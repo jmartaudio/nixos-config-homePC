@@ -13,6 +13,7 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs"; # Forces HM to use your system's nixpkgs version
     };
+    stylix.url = "github:nix-community/stylix";
   };
 
   outputs =
@@ -23,6 +24,7 @@
       niri,
       noctalia,
       nixvim,
+      stylix,
       ...
     }@inputs:
     {
@@ -31,6 +33,7 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./configuration.nix
+          stylix.nixosModules.stylix
 
           home-manager.nixosModules.home-manager
           {

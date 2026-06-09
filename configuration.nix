@@ -1,6 +1,6 @@
 {
   pkgs,
-  inputs,
+  lib,
   ...
 }:
 
@@ -78,7 +78,7 @@
     settings = {
       default_session = {
         # Best practice: use the system package binary path
-        command = "${pkgs.greetd.tuigreet}/bin/tuigreet --time --cmd niri-session";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd niri-session";
         user = "greeter"; # The login interface runs as its own secure user
       };
     };
@@ -89,10 +89,14 @@
   services.rustdesk-server = {
     enable = true;
     openFirewall = true;
-    signal.relayHosts = [ "192.168.1.33" ];
+    signal.relayHosts = [ "100.105.104.113" ];
   };
 
   systemd.user.services.niri.enableDefaultPath = false;
+
+  stylix.enable = true;
+  stylix.base16Scheme = lib.mkForce "${pkgs.base16-schemes}/share/themes/ayu-dark.yaml";
+  stylix.image = ./wallpapers/blackhole.jpg;
 
   nix.settings.experimental-features = [
     "nix-command"
