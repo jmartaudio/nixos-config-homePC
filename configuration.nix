@@ -50,7 +50,10 @@
     vim
     wget
     git
+    xwayland-satellite
   ];
+
+  programs.xwayland.enable = true;
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
@@ -97,6 +100,28 @@
   stylix.enable = true;
   stylix.base16Scheme = lib.mkForce "${pkgs.base16-schemes}/share/themes/ayu-dark.yaml";
   stylix.image = ./wallpapers/blackhole.jpg;
+
+  stylix.fonts = {
+    serif = {
+      package = pkgs.dejavu_fonts;
+      name = "Ubuntu Sans";
+    };
+
+    sansSerif = {
+      package = pkgs.dejavu_fonts;
+      name = "Ubuntu Sans";
+    };
+
+    monospace = {
+      package = pkgs.dejavu_fonts;
+      name = "JetBrainsMono Nerd Font";
+    };
+
+    emoji = {
+      package = pkgs.noto-fonts-color-emoji;
+      name = "Noto Color Emoji";
+    };
+  };
 
   nix.settings.experimental-features = [
     "nix-command"

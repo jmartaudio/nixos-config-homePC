@@ -10,7 +10,6 @@ $git_status
 
 [os]
 disabled = false
-style = "bg:base10 fg:black"
 
 [os.symbols]
 Windows = ""

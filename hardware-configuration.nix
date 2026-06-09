@@ -8,7 +8,7 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" ];
+  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
@@ -18,16 +18,21 @@
       fsType = "btrfs";
     };
 
+  fileSystems."/nix" =
+    { device = "/dev/disk/by-uuid/904c662c-2ece-47aa-8ffe-f57b461e44e0";
+      fsType = "btrfs";
+      options = [ "subvol=nix" ];
+    };
+
   fileSystems."/home" =
     { device = "/dev/disk/by-uuid/904c662c-2ece-47aa-8ffe-f57b461e44e0";
       fsType = "btrfs";
       options = [ "subvol=home" ];
     };
 
-  fileSystems."/nix" =
-    { device = "/dev/disk/by-uuid/904c662c-2ece-47aa-8ffe-f57b461e44e0";
-      fsType = "btrfs";
-      options = [ "subvol=nix" ];
+  fileSystems."/home/jmart/Games" =
+    { device = "/dev/disk/by-uuid/4b79d451-9756-4367-95bc-8d4322e61a3e";
+      fsType = "ext4";
     };
 
   swapDevices =

@@ -56,6 +56,8 @@
     starship
     fzf
     zoxide
+    eza
+    fastfetch
 
     # Fonts must be installed here in Home Manager
     nerd-fonts.jetbrains-mono
@@ -87,6 +89,14 @@
       eval "$(starship init zsh)";
       export EDITOR="nvim";
     '';
+
+    shellAliases = {
+      ls = "eza";
+      ll = "eza -l --header --icons";
+      la = "eza -la --header --icons";
+      tree = "eza --tree";
+      update = "sudo nixos-rebuild switch --flake .";
+    };
 
   };
 
