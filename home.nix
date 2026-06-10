@@ -58,7 +58,7 @@
     zoxide
     eza
     fastfetch
-    bitwarden
+    bitwarden-desktop
     rustdesk
 
     # Fonts must be installed here in Home Manager
