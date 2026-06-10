@@ -58,13 +58,15 @@
     zoxide
     eza
     fastfetch
+    bitwarden
+    rustdesk
 
     # Fonts must be installed here in Home Manager
     nerd-fonts.jetbrains-mono
     ubuntu-sans
-    cm_unicode
-    corefonts
-    unifont
+    # cm_unicode
+    # corefonts
+    # unifont
 
     # Your customized Nixvim package from inputs
     inputs.nixvim.packages.${pkgs.stdenv.hostPlatform.system}.default

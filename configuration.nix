@@ -58,9 +58,16 @@
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
 
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
+  networking.firewall = {
+    enable = true;
+    allowedTCPPorts = [
+      21116
+      21117
+      21118
+      21119
+    ];
+    allowedUDPPorts = [ 21116 ];
+  };
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
@@ -88,12 +95,6 @@
   };
 
   services.tailscale.enable = true;
-
-  services.rustdesk-server = {
-    enable = true;
-    openFirewall = true;
-    signal.relayHosts = [ "100.105.104.113" ];
-  };
 
   systemd.user.services.niri.enableDefaultPath = false;
 
