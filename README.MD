@@ -1,5 +1,5 @@
-#First Nixos Config
-##homePC
+# First Nixos Config
+## HomePC
 
 Niri
 Noctalia
