@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  config,
   ...
 }:
 
@@ -10,6 +11,7 @@
     ./locales.nix
     ./audio.nix
     ./gaming.nix
+    ./nas.nix
   ];
 
   # Bootloader.
@@ -51,7 +53,15 @@
     wget
     git
     xwayland-satellite
+    ffmpeg
+    alsa-plugins
+    alsa-utils
+    cifs-utils
   ];
+
+  environment.variables = {
+    BMD_RESOLVE_LUT_DIR = "/home/jmart/.local/share/LUTs";
+  };
 
   programs.xwayland.enable = true;
 
@@ -80,6 +90,23 @@
   security.polkit.enable = true;
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.swaylock = { };
+
+  # Enable OpenGL and hardware acceleration
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+
+  # Enable NVIDIA drivers
+  services.xserver.videoDrivers = [ "nvidia" ];
+
+  hardware.nvidia = {
+    open = false;
+    modesetting.enable = true;
+    nvidiaSettings = true;
+    # Use the proprietary driver (required for CUDA)
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+  };
 
   # Greetd Configuration (Launches Niri system-wide)
   programs.niri.enable = true;

@@ -373,7 +373,7 @@ binds {
     Mod+Space hotkey-overlay-title="Run an Application: noctalia-launcher" { spawn-sh "qs -c noctalia-shell ipc call launcher toggle"; }
     Mod+B hotkey-overlay-title="Open Browser" { spawn "firefox"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
-    Mod+F hotkey-overlay-title="Open File Manager" { spawn "pcmanfm"; }
+    Mod+E hotkey-overlay-title="Open File Manager" { spawn "pcmanfm"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.

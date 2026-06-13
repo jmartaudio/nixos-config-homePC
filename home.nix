@@ -58,8 +58,17 @@
     zoxide
     eza
     fastfetch
-    bitwarden-desktop
     rustdesk
+    btop
+    bat
+    yazi
+    ripgrep
+    procs
+    fd
+    tldr
+    trippy
+    dust
+    davinci-resolve-studio
 
     # Fonts must be installed here in Home Manager
     nerd-fonts.jetbrains-mono
@@ -97,6 +106,8 @@
       ll = "eza -l --header --icons";
       la = "eza -la --header --icons";
       tree = "eza --tree";
+      vim = "nvim";
+      vi = "nvim";
       update = "sudo nixos-rebuild switch --flake .";
     };
 
